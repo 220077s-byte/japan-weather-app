@@ -1,38 +1,247 @@
-.App {
-  text-align: center;
+@import url("https://fonts.googleapis.com/css2?family=Luckiest+Guy&family=Bungee&display=swap");
+
+body,
+html {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  overflow-x: hidden;
+  background-color: black;
 }
 
-.App-logo {
-  height: 40vmin;
-  pointer-events: none;
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .App-logo {
-    animation: App-logo-spin infinite 20s linear;
-  }
-}
-
-.App-header {
-  background-color: #282c34;
+.container {
   min-height: 100vh;
+  width: 100%;
+  position: relative;
   display: flex;
   flex-direction: column;
   align-items: center;
+  padding: 150px 0 60px 0;
+  z-index: 1;
+}
+
+.background-3d {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+}
+.bg-video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.5;
+}
+
+.header-text {
+  position: absolute;
+  top: 30px;
+  left: 40px;
+  display: flex;
+  gap: 8px;
+  font-family: "Luckiest Guy", cursive;
+  z-index: 10;
+}
+.header-text span {
+  display: inline-block;
+  font-size: 50px;
+  -webkit-text-stroke: 1.5px #000;
+  color: #ffeb3b;
+  animation: cartoonBounce 0.6s infinite alternate ease-in-out;
+  font-weight: 900;
+}
+.part5,
+.part6 {
+  color: #2bff00;
+}
+@keyframes cartoonBounce {
+  from {
+    transform: translateY(0);
+  }
+  to {
+    transform: translateY(-10px);
+  }
+}
+
+.live-clock {
+  position: absolute;
+  top: 35px;
+  right: 40px;
+  background: #222;
+  color: #2bff00;
+  padding: 10px 20px;
+  border-radius: 50px;
+  font-family: "Bungee", cursive;
+  z-index: 10;
+}
+
+.weather-grid {
+  display: flex;
+  flex-wrap: wrap;
   justify-content: center;
-  font-size: calc(10px + 2vmin);
+  gap: 25px;
+  width: 90%;
+  max-width: 1200px;
+}
+
+.city-card {
+  width: 200px;
+  height: 280px;
+  border-radius: 25px;
+  background-size: cover;
+  background-position: center;
+  position: relative;
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+  border: 4px solid white;
+  transition: 0.3s;
+  cursor: pointer;
+}
+.city-card:hover {
+  transform: scale(1.05);
+  border-color: #ff5722;
+}
+
+.overlay-content {
+  position: absolute;
+  bottom: 10px;
+  left: 10px;
+  right: 10px;
+  background: rgba(255, 255, 255, 0.2);
+  backdrop-filter: blur(10px);
+  padding: 10px;
+  border-radius: 15px;
+  text-align: center;
+  color: #000;
+}
+.overlay-content h1 {
+  font-size: 18px;
+  margin: 0;
+  font-family: "Luckiest Guy";
+}
+.overlay-content h2 {
+  font-size: 28px;
+  margin: 5px 0;
+  color: #d32f2f;
+}
+
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.8);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 2000;
+  backdrop-filter: blur(10px);
+}
+.modal-content {
+  width: 850px;
+  height: 500px;
+  background: #fff;
+  border-radius: 40px;
+  display: flex;
+  overflow: hidden;
+  position: relative;
+  animation: popUp 0.3s ease-out;
+}
+@keyframes popUp {
+  from {
+    transform: scale(0.8);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+.modal-left {
+  flex: 1.3;
+  background-size: cover;
+  background-position: center;
+  display: flex;
+  align-items: flex-end;
+  padding: 40px;
+  position: relative;
+}
+.modal-left::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 60%;
+  background: linear-gradient(transparent, rgba(0, 0, 0, 0.8));
+}
+.modal-city-name {
+  color: white;
+  font-size: 60px;
+  font-family: "Luckiest Guy";
+  z-index: 2;
+}
+
+.modal-right {
+  flex: 1;
+  padding: 40px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  background: #fafafa;
+}
+.modal-temp {
+  font-size: 90px;
+  color: #d32f2f;
+  font-weight: 900;
+  margin: 10px 0;
+}
+.modal-details {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+  margin-top: 20px;
+}
+.detail-item span {
+  font-size: 12px;
+  color: #aaa;
+  text-transform: uppercase;
+  display: block;
+}
+.detail-item strong {
+  font-size: 20px;
+  color: #333;
+}
+
+.close-btn {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  background: #eee;
+  border: none;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  font-size: 24px;
+  cursor: pointer;
+  z-index: 10;
+  transition: 0.3s;
+}
+.close-btn:hover {
+  background: #ff5722;
   color: white;
 }
 
-.App-link {
-  color: #61dafb;
-}
-
-@keyframes App-logo-spin {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
+.loading {
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: white;
+  font-family: "Bungee";
+  font-size: 2rem;
 }
